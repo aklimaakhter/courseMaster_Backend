@@ -2,12 +2,21 @@
 
 const authService = require("../services/auth.service");
 
+// const register = async (req, res) => {
+//   try {
+//     const data = await authService.register(req.body);
+//     res.status(201).json(data);
+//   } catch (err) {
+//     res.status(400).json({ message: err.message });
+//   }
+// };
+
 const register = async (req, res) => {
   try {
     const data = await authService.register(req.body);
     res.status(201).json(data);
   } catch (err) {
-    res.status(400).json({ message: err.message });
+    res.status(err.statusCode || 400).json({ message: err.message });
   }
 };
 
